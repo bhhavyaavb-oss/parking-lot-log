@@ -1,0 +1,85 @@
+#include <stdio.h>
+#include <string.h>
+#define MAX 50
+
+struct vehicle {
+    char vehicle_number[20];
+    int entry_hour;
+};
+
+int main() {
+    struct vehicle lot[MAX];
+    int count = 0;
+    int choice, i, j, found;
+    char search_number[20];
+
+    do {
+        printf("\n--- PARKING LOT LOG ---\n");
+        printf("1. Vehicle Entry\n");
+        printf("2. Vehicle Exit\n");
+        printf("3. View all parked vehicles\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                if (count == MAX) {
+                    printf("Parking lot is full!\n");
+                } else {
+                    printf("Enter vehicle number: ");
+                    scanf("%s", lot[count].vehicle_number);
+                    printf("Enter entry hour (0-23): ");
+                    scanf("%d", &lot[count].entry_hour);
+                    count++;
+                    printf("Vehicle parked successfully!\n");
+                }
+                break;
+
+            case 2:
+                if (count == 0) {
+                    printf("Parking lot is empty!\n");
+                } else {
+                    printf("Enter vehicle number to exit: ");
+                    scanf("%s", search_number);
+                    found = 0;
+                    for (i = 0; i < count; i++) {
+                        if (strcmp(lot[i].vehicle_number, search_number) == 0) {
+                            found = 1;
+                            for (j = i; j < count - 1; j++) {
+                                lot[j] = lot[j + 1];
+                            }
+                            count--;
+                            printf("Vehicle removed successfully!\n");
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        printf("Vehicle not found!\n");
+                    }
+                }
+                break;
+
+            case 3:
+                if (count == 0) {
+                    printf("Parking lot is empty!\n");
+                } else {
+                    printf("\nCurrently Parked Vehicles (%d/%d):\n", count, MAX);
+                    printf("Slot\tVehicle Number\tEntry Hour\n");
+                    for (i = 0; i < count; i++) {
+                        printf("%d\t%s\t\t%d:00\n", i + 1, lot[i].vehicle_number, lot[i].entry_hour);
+                    }
+                }
+                break;
+
+            case 4:
+                printf("Exiting program...\n");
+                break;
+
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    } while (choice != 4);
+
+    return 0;
+}
